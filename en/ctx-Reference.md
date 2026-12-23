@@ -105,6 +105,12 @@ Functions: `go_to(where)`, `stop()`.
 | --- | --- | --- |
 | `ctx.text` | RW | the text of a Text or Text Mesh component |
 | `ctx.value` | RW | the value of a toggle, slider, scrollbar, dropdown or input field |
+| `ctx.color`, `ctx.alpha` | RW | the colour of an image or a text; how opaque it is, 0…1: itself, or with a Canvas Group all that is inside |
+| `ctx.picture`, `ctx.fill` | RW | the file of the image; what part of it shows, 0…1 (the Filled type) |
+| `ctx.interactable` | RW | whether the element can be pressed; with a Canvas Group all that is inside |
+| `ctx.font`, `ctx.font_size` | RW | a `.ttf` or `.otf` font file, `""` is the built-in one; the size |
+| `ctx.ui_position`, `ctx.ui_size`, `ctx.ui_scale`, `ctx.ui_rotation` | RW | the place from the anchors, the size, the scale (`[x, y]`), the turn in degrees |
+| `ctx.ui_anchors` | RW | the anchors `[left, bottom, right, top]`, 0…1 |
 | `ctx.ui_text`, `ctx.ui_show`, `ctx.ui_value` | W | a UI Document: `#{score: "10"}`, `#{menu: false}`, `#{health: 50}` |
 
 ## Script and time
@@ -126,6 +132,24 @@ Functions: `go_to(where)`, `stop()`.
 | `ctx.cancel("function")`, `ctx.cancel_all()`, `ctx.is_waiting("function")` | cancel; whether it waits |
 | `print(x)`, `warn(x)`, `error(x)`, `debug(x)` | write to the Console |
 | `ctx.draw_line(a, b)`, `ctx.draw_ray(a, v)` | a line for checking; a colour and seconds may follow. Seen in the editor only, walls hide it |
+
+## The application
+
+| Property | | What it is |
+| --- | --- | --- |
+| `ctx.fullscreen` | RW | the game fills the screen |
+| `ctx.window_size` | RW | the size of the window `[width, height]` in pixels, from 320×200 |
+| `ctx.vsync` | RW | frames wait for the display, `true` at first |
+| `ctx.fps_limit` | RW | frames a second at most, 10…1000; `0` is no limit |
+| `ctx.fps` | R | the frames a second there really are, the average of half a second |
+| `ctx.shadow_quality` | RW | shadows of the sun: `0` none, `1` low, `2` as usual, `3` high |
+| `ctx.shadow_distance` | RW | how far shadows reach, 5…1000 m; `()` is as the light of the scene has it |
+| `ctx.date` | R | the local date and time: `#{year, month, day, hour, minute, second, weekday}`, Monday is 1 |
+| `ctx.unix_time` | R | seconds since 1970, a whole number |
+
+What is chosen is kept by itself and holds at the next start. The window changes only in a built game. More: [[A settings screen|Recipes]].
+
+The network: `ctx.net`, `ctx.net_host(…)`, `ctx.net_connect(…)`, `ctx.net_disconnect(…)`, `ctx.net_send(…)`, `ctx.net_send_fast(…)`, `ctx.net_send_all(…)`, `ctx.net_send_all_fast(…)`, `ctx.net_ping(…)`; lists: `to_bytes()`, `to_ints()`, `to_floats()`, `to_text()`. More: [[Networking]].
 
 ## Other objects
 
