@@ -62,7 +62,7 @@ A request can be a function, `other.play_sound()`, or a property, `ctx.play_soun
 | `play_one_shot()`, `play_one_shot(volume)` | the same sound once more, over the one playing |
 | `ctx.play_particles`, `ctx.stop_particles`, `ctx.emit_particles` | particles; the last takes how many, up to 2000 |
 | `ctx.play_animation`, `ctx.stop_animation` | an Animator's clip: `play_animation("Run")`; smoothly, within 0.2 seconds: `play_animation("Run", 0.2)` |
-| `ctx.play_video`, `ctx.pause_video`, `ctx.stop_video` | the Video Player |
+| `ctx.play_video`, `ctx.pause_video`, `ctx.stop_video` | the Video Player. A video on a camera plane shows from the start until `stop_video`; on pause and at the end its last frame stays; with its object switched off it is gone |
 | `ctx.play_timeline`, `ctx.pause_timeline`, `ctx.stop_timeline` | the timeline |
 
 Read only: `ctx.video_time`, `ctx.video_length`, `ctx.video_playing`, `ctx.timeline_time`, `ctx.timeline_length`, `ctx.timeline_playing`. A mark on a Signal track calls `on_signal(ctx, name)`.
@@ -74,7 +74,7 @@ Read only: `ctx.video_time`, `ctx.video_length`, `ctx.video_playing`, `ctx.timel
 | `ctx.has_body`, `ctx.dynamic` | R | whether it has a collider; a Rigidbody |
 | `ctx.vx`, `ctx.vy`, `ctx.vz`, `ctx.velocity` | RW | velocity, m/s |
 | `ctx.angular_velocity` | RW | spin, degrees a second |
-| `ctx.kinematic`, `ctx.trigger`, `ctx.freeze_rotation` | RW | frozen; a trigger; does not turn |
+| `ctx.kinematic`, `ctx.trigger`, `ctx.freeze_rotation` | RW | moved by the script, not by physics (“Kinematic”); a trigger; does not turn |
 | `ctx.mass`, `ctx.gravity_scale`, `ctx.damping`, `ctx.angular_damping` | RW | mass, gravity, drag |
 | `ctx.friction`, `ctx.bounciness` | RW | friction and bounce, 0…1 |
 | `ctx.layers` | RW | the collider's layers, a mask number |
@@ -189,6 +189,7 @@ Lists: `len`, `push`, `pop`, `remove`, `contains`, `sort`, `map`, `filter`. Maps
 | Operations in one call of a function | 200,000 |
 | Functions in one file | 256 |
 | Entries in `ctx.state` / values in them | 256 / 16,384 |
+| A name in `ctx.state`, `ctx.fields`, `ctx.globals` and in the maps inside them | 64 letters of any alphabet |
 | Timers / messages waiting | 4096 / 4096 |
 | Instances of one prefab | 2000 |
 | Saved values / size of one | 1024 / 64 KB |

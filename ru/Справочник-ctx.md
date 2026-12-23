@@ -62,7 +62,7 @@
 | `play_one_shot()`, `play_one_shot(громкость)` | тот же звук ещё раз, поверх играющего |
 | `ctx.play_particles`, `ctx.stop_particles`, `ctx.emit_particles` | частицы; последней — сколько, до 2000 |
 | `ctx.play_animation`, `ctx.stop_animation` | клип аниматора: `play_animation("Run")`; плавно, за 0.2 секунды: `play_animation("Run", 0.2)` |
-| `ctx.play_video`, `ctx.pause_video`, `ctx.stop_video` | видеоплеер |
+| `ctx.play_video`, `ctx.pause_video`, `ctx.stop_video` | видеоплеер. Видео на плоскости камеры видно от запуска до `stop_video`, на паузе и в конце стоит последний кадр; у выключенного объекта его нет |
 | `ctx.play_timeline`, `ctx.pause_timeline`, `ctx.stop_timeline` | таймлайн |
 
 Только читаются: `ctx.video_time`, `ctx.video_length`, `ctx.video_playing`, `ctx.timeline_time`, `ctx.timeline_length`, `ctx.timeline_playing`. Метка на дорожке «Сигнал» вызывает `on_signal(ctx, name)`.
@@ -74,7 +74,7 @@
 | `ctx.has_body`, `ctx.dynamic` | Ч | есть ли коллайдер; есть ли «Физическое тело» |
 | `ctx.vx`, `ctx.vy`, `ctx.vz`, `ctx.velocity` | ЧМ | скорость, м/с |
 | `ctx.angular_velocity` | ЧМ | вращение, градусов в секунду |
-| `ctx.kinematic`, `ctx.trigger`, `ctx.freeze_rotation` | ЧМ | заморожено; триггер; не вращается |
+| `ctx.kinematic`, `ctx.trigger`, `ctx.freeze_rotation` | ЧМ | двигает скрипт, а не физика («Кинематик»); триггер; не вращается |
 | `ctx.mass`, `ctx.gravity_scale`, `ctx.damping`, `ctx.angular_damping` | ЧМ | масса, гравитация, торможение |
 | `ctx.friction`, `ctx.bounciness` | ЧМ | трение и упругость, 0…1 |
 | `ctx.layers` | ЧМ | слои коллайдера, число-маска |
@@ -189,6 +189,7 @@
 | Операций за один вызов функции | 200 000 |
 | Функций в одном файле | 256 |
 | Записей в `ctx.state` / значений в них | 256 / 16 384 |
+| Имя в `ctx.state`, `ctx.fields`, `ctx.globals` и в словарях внутри них | 64 буквы любого алфавита |
 | Таймеров / сообщений в очереди | 4096 / 4096 |
 | Экземпляров одного префаба | 2000 |
 | Сохранённых значений / размер одного | 1024 / 64 КБ |
