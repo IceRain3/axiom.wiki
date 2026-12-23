@@ -23,12 +23,13 @@ Names work as in Unity, but this is not C#: a finished Unity script has to be re
 - A body moves at most 200 m/s along each axis and turns at most 200 radians a second. A falling one reaches that speed in 20 seconds and keeps it.
 - If the numbers of one body still break down, only that body stops and the game goes on. An error with the name of the object appears in the **Console**.
 - A stack of up to ten crates stands still. Higher stacks and long chains wobble a little.
+- Fast boxes and capsules do not pass through fixed boxes. A sphere needs **Continuous** for that. A fast body may pass through a mesh or a terrain: put a box under a thin mesh.
 - A Mesh Collider with a Rigidbody collides as a box around the mesh.
 - A Character Controller does not push things.
 
 ## Graphics and interface
 
-- Sprites, tilemaps, sprite shapes and billboards are drawn as one list: by Sorting Group and order in layer first, and where these are equal, far ones before near ones. Shapes and billboards have order 0; a Sorting Group gives them another. A Text Mesh is drawn after all of them, on top, and particles after the text.
+- Sprites, tilemaps, sprite shapes, billboards and Text Meshes are drawn as one list: by Sorting Group and order in layer first, and where these are equal, far ones before near ones. Shapes and billboards have order 0; a Sorting Group gives them another. Particles are drawn after all of them.
 - A mesh is not seen from behind: closed shapes never show it. For a sheet, a curtain or leaves choose **Sides › Both** in the material. A cloth is seen from both sides at once (“Both sides” in the Cloth component).
 - Only a directional light (the sun) casts shadows, around the camera up to the “Shadow distance” of its Light component: 80 m at first, from 5 to 1000. Point and spot lights cast none and shine through walls.
 - At most 8 point and spot lights at once. With more of them, the ones whose light gets into the view come first, and of those the brightest for the camera: near and strong. The range of a lamp does not matter for the choice.
