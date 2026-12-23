@@ -92,6 +92,24 @@ fn on_ready(ctx, result) {
 
 The module works on a copy of the lists. When it is done, between two ticks the new numbers are put into the script's lists and `on_ready` is called with what the function returned.
 
+A list the module wrote into is replaced as a whole. What the script changed in it while the work ran is lost. So leave that list alone until `on_ready`, or give the background another one and take the numbers over yourself:
+
+```rust
+fn start(ctx) {
+    ctx.state.map = floats(1000);
+    ctx.state.fresh = floats(1000);
+    let fast = ctx.get_module("Modules/terrain.wasm");
+    ctx.in_background(fast, "generate", [ctx.state.fresh, 42], "on_ready");
+}
+
+fn on_ready(ctx, result) {
+    // The script changed the map meanwhile: only the empty places are taken.
+    for at in 0..ctx.state.map.len() {
+        if ctx.state.map[at] == 0.0 { ctx.state.map[at] = ctx.state.fresh[at]; }
+    }
+}
+```
+
 Or ask yourself:
 
 ```rust
@@ -128,10 +146,12 @@ Beside `cells.wasm` there may be `cells.wasm.json`:
 | `background_ms` | how long for one in the background | 10,000 (up to 600,000) |
 | `permissions` | `"scene"`: change objects | none |
 
-A module sees no files, network or clock. With the `scene` permission it reads and changes the same properties of objects as scripts: `Object::find("Door")`, `object.vector("position")`, `object.set("mass", 5.0)`.
+A module sees no files, network or clock. With the `scene` permission it reads and changes the same properties of objects as scripts: `Object::find("Door")`, `object.vector("position")`, `object.set("mass", 5.0)`. It can create and change them as well: `Object::create`, `Object::spawn("Prefabs/Shot", place)`, `object.copy(place)`, `object.destroy()`, `object.set_component("Light", r#"{"intensity": 5}"#)`, `object.component("Light")`, `object.enable_component("Light", false)`, `object.set_text("material", Some("Materials/Red.amat"))`, `Scene("Scenes/Cave").add(place)`. The scripts of new objects begin when the module is done.
 
 A module that hangs or breaks down is stopped. The script gets an error, `fast.stopped` becomes `true`, and the game goes on. `fast.restart()` starts it anew with fresh memory.
 
+When a Rust module panics, the error has the text of the panic and the line of the code: `pick panicked: index out of bounds: the len is 3 but the index is 5 (src/lib.rs:5)`. The module has to use `axiom-module-sdk` for it; build modules made before once more. When memory runs out, the error names the limit, `memory_mb`.
+
 ## Other languages
 
-Any language that builds WebAssembly without WASI will do. The engine's functions are imports of `axiom_game`: `list_len`, `list_kind`, `list_read`, `list_write`, `list_resize`, `mesh_set`, `log`, `fail`, `object_get`, `object_set`, `object_get_vector`, `object_set_vector`, `object_set_mesh`, `object_find`. Their parameters are in `crates/axiom-module-sdk/src/lib.rs`.
+Any language that builds WebAssembly without WASI will do. The engine's functions are imports of `axiom_game`: `list_len`, `list_kind`, `list_read`, `list_write`, `list_resize`, `mesh_set`, `log`, `fail`, `panic`, `object_get`, `object_set`, `object_get_vector`, `object_set_vector`, `object_set_mesh`, `object_find`, `object_set_text`, `object_create`, `object_spawn`, `object_copy`, `object_destroy`, `object_component`, `object_component_enable`, `object_component_read`, `scene_add`, `scene_progress`, `scene_unload`. Their parameters are in `crates/axiom-module-sdk/src/lib.rs`.
