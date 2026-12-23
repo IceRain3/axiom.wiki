@@ -58,7 +58,7 @@ fn update(ctx) {
 | `ctx.overlap_sphere(center, radius)` | a list of ids of objects near |
 | `ctx.can_see(id)` | nothing stands in between |
 
-Settings may come last: `#{ layers: 2, triggers: false, ignore: id }`. A ray leaves out the script's own object by itself.
+Settings may come last: `#{ layers: 2, triggers: false, ignore: id }`. A ray leaves out the script's own object by itself; `raycast`, `raycast_all` and `mouse_hit` also leave out a collider they start inside of, so a camera inside the player does not get in their way.
 
 ## A hit
 
@@ -132,6 +132,6 @@ fn update(ctx) {
 }
 ```
 
-The motor turns the wheels with **Driven** checked, the steering turns those with **Steered** checked.
+The motor turns the wheels with **Driven** checked, the steering turns those with **Steered** checked: more than zero is to the right. The car drives forward along its own +Z axis. The brake holds it on a slope too, as long as the tires grip; without it the car rolls down.
 
 What each collider and joint can do: [[Physics Components|Components-Physics]].
