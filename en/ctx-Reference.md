@@ -20,6 +20,7 @@ Properties and functions of the **«Any object»** sections belong both to `ctx`
 | --- | --- |
 | `translate(v)`, `translate_local(v)` | move along the world's axes; along its own |
 | `rotate(angles)`, `rotate_around(point, axis, degrees)` | turn |
+| `teleport(point)` | be somewhere else at once, without the way being smoothed |
 | `look_at(who or point)` | turn toward |
 | `distance_to(who or point)`, `direction_to(…)` | distance and direction |
 | `to_world(point)`, `to_local(point)`, `direction_to_world(v)`, `direction_to_local(v)` | change of coordinates |
@@ -30,6 +31,7 @@ Properties and functions of the **«Any object»** sections belong both to `ctx`
 | --- | --- | --- |
 | `ctx.id` | R | the id |
 | `ctx.name`, `ctx.tag` | RW | name and tag |
+| `ctx.smooth` | RW | whether the object is shown on its way between ticks; `true` at first |
 | `ctx.active` | RW | whether its own switch is on |
 | `ctx.in_game` | R | whether it is in the game now: it and all its parents are on |
 | `ctx.parent` | RW | the parent's id or `-1` |
@@ -206,6 +208,7 @@ Functions: `ctx.key(name)`, `ctx.key_down(name)`, `ctx.key_up(name)`, `ctx.mouse
 | | What it does |
 | --- | --- |
 | `ctx.get_module("Modules/a.wasm")` | a fast module: `run`, `start`, `restart`, `stopped`: [[Fast Code|Fast-Code]] |
+| `ctx.prepare_material("Materials/Water.amat")` | load a material and compile its shader ahead of time, in the background; `true` when it is ready: [[Materials and Shaders|Materials-and-Shaders]] |
 | `ctx.memory_used`, `ctx.memory_limit` | bytes that lists and meshes take; how many they may: [[Meshes from Code|Meshes-from-Code]] |
 | `ctx.in_background(fast, "function", [values], "ready")` | work in the background; work of `start` has `done`, `result`, `error`, `cancel` |
 | `ctx.create_mesh(#{ vertices, indices, … })` | make a mesh: [[Meshes from Code|Meshes-from-Code]] |
