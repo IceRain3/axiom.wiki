@@ -85,7 +85,7 @@ fn show_weapon(ctx, name) {
 // A window slides in from below and appears
 fn update(ctx) {
     let panel = ctx.fields.panel;
-    if panel == -1 || panel.alpha == () { return; }
+    if panel == -1 || panel.ui_position == () { return; }
     let t = min(1.0, ctx.time * 2.0);
     panel.alpha = t;
     panel.ui_position = [0, -200 * (1.0 - t)];
@@ -115,6 +115,21 @@ While nothing is selected the keys belong to the game alone. After that a click 
 ## An input field
 
 The arrows, Home, End, Delete, selecting with Shift and the mouse, Ctrl+A, C, X and V, and whole words with Ctrl all work. A password is not copied. A click puts the caret, Enter ends typing, and in a field of several lines starts a new one.
+
+A script can start typing without a click. Escape reaches scripts while a field is typed into:
+
+```rust
+fn fields() { #{ chat: object() } }
+
+fn update(ctx) {
+    let chat = ctx.fields.chat;
+    if chat == -1 || chat.typing == () { return; }
+    if ctx.key_down("T") { chat.value = ""; chat.typing = true; }
+    if ctx.key_down("Escape") { chat.typing = false; }
+}
+```
+
+`typing = false` only closes the field, the functions of “On end edit” are not called. Without an input field `ctx.typed` gives the letters typed: for a console of your own, for one.
 
 ## The place on the screen
 
